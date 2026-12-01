@@ -1,0 +1,54 @@
+name: Alefbet
+options:
+  bundleIdPrefix: dev.moti
+  deploymentTarget:
+    iOS: "18.0"
+settings:
+  base:
+    DEVELOPMENT_TEAM: RWNFPY7RQK
+    SWIFT_VERSION: "6.0"
+    MARKETING_VERSION: "0.1"
+    CURRENT_PROJECT_VERSION: "1"
+packages:
+  SwiftTerm:
+    url: https://github.com/migueldeicaza/SwiftTerm
+    exactVersion: 1.99.4
+  swift-nio-ssh:
+    url: https://github.com/apple/swift-nio-ssh
+    exactVersion: 0.15.3
+  swift-nio:
+    url: https://github.com/apple/swift-nio
+    from: 2.81.0
+targets:
+  Alefbet:
+    type: application
+    platform: iOS
+    sources:
+      - Sources
+      - Assets.xcassets
+    dependencies:
+      - package: SwiftTerm
+      - package: swift-nio-ssh
+        product: NIOSSH
+      - package: swift-nio
+        product: NIOCore
+      - package: swift-nio
+        product: NIOPosix
+    info:
+      path: Generated/Info.plist
+      properties:
+        CFBundleDisplayName: alefbet
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen: {}
+        ITSAppUsesNonExemptEncryption: false
+        NSLocalNetworkUsageDescription: alefbet connects to your Macs over ssh.
+        CFBundleURLTypes:
+          - CFBundleURLName: dev.moti.alefbet
+            CFBundleURLSchemes: [alefbet]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.moti.alefbet
+        TARGETED_DEVICE_FAMILY: "1,2"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        CODE_SIGN_STYLE: Automatic
