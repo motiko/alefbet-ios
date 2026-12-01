@@ -20,6 +20,7 @@ struct AlefbetApp: App {
                     }
             }
             .onOpenURL(perform: open)
+            .task { Exchange.run() }
             .sheet(isPresented: Binding(get: { unknownHost != nil }, set: { if !$0 { unknownHost = nil } })) {
                 if let u = unknownHost {
                     HostEditor(host: Host(name: u.name, hostname: u.name, user: "")) { h in
@@ -201,7 +202,37 @@ struct SessionsView: View {
             sessions = Tmux.parse(out)
             error = nil
         } catch {
+            Exchange.log("\(host.user)@\(host.hostname):\(host.port) list: \(error) | \(error.localizedDescription)")
             self.error = error.localizedDescription
         }
+    }
+}
+
+/// Setting up from the Mac without typing on the phone (`xcrun devicectl device copy`, app data
+/// container): alefbet leaves its public key in Documents/alefbet.pub, and takes hosts from
+/// Documents/hosts-import.json ([{"name","hostname","user","port"}]), added or updated by name.
+@MainActor enum Exchange {
+    static func run() {
+        let docs = URL.documentsDirectory
+        let line = Keys.publicKeyLine()
+        if !line.isEmpty { try? (line + "\n").write(to: docs.appending(path: "alefbet.pub"), atomically: true, encoding: .utf8) }
+        let file = docs.appending(path: "hosts-import.json")
+        struct Entry: Decodable { var name: String; var hostname: String; var user: String; var port: Int? }
+        guard let data = try? Data(contentsOf: file), let list = try? JSONDecoder().decode([Entry].self, from: data) else { return }
+        for e in list {
+            var h = Hosts.shared.find(e.name) ?? Host(name: e.name, hostname: e.hostname, user: e.user)
+            if h.hostname != e.hostname || h.user != e.user { h.hostKey = nil }
+            h.hostname = e.hostname; h.user = e.user; h.port = e.port ?? 22
+            Hosts.shared.save(h)
+        }
+        try? FileManager.default.removeItem(at: file)
+    }
+
+    /// Documents/alefbet.log: what failed, for reading from the Mac.
+    nonisolated static func log(_ text: String) {
+        let url = URL.documentsDirectory.appending(path: "alefbet.log")
+        let line = "\(Date().formatted(.iso8601)) \(text)\n"
+        if let h = try? FileHandle(forWritingTo: url) { h.seekToEndOfFile(); h.write(Data(line.utf8)); try? h.close() }
+        else { try? line.write(to: url, atomically: true, encoding: .utf8) }
     }
 }

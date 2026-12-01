@@ -136,6 +136,7 @@ final class TerminalController: UIViewController, TerminalViewDelegate {
                 tv.becomeFirstResponder()
             } catch {
                 guard gen == generation else { return }
+                Exchange.log("\(host.user)@\(host.hostname):\(host.port) terminal: \(error) | \(error.localizedDescription)")
                 show("\(error.localizedDescription)\n\nTap to try again.")
             }
         }
