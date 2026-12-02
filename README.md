@@ -4,6 +4,8 @@ An iOS ssh terminal for one job: attaching to tmux sessions on your Macs from an
 It's made for long-running work in tmux (Claude Code sessions, builds) that you want to check on
 from the phone.
 
+<p><img src="screenshots/iphone-1-terminal.png" width="220"> <img src="screenshots/iphone-2-sessions.png" width="220"> <img src="screenshots/iphone-3-hosts.png" width="220"></p>
+
 - **Key only, no passwords.** alefbet makes a P-256 key in the device's Secure Enclave, so the
   private half never leaves the phone. Add its public key to `~/.ssh/authorized_keys` on each Mac
   (the key button shows it, plus a ready-to-paste command).

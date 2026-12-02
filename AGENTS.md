@@ -56,3 +56,9 @@ xcodebuild -project Alefbet.xcodeproj -scheme Alefbet -configuration Release -de
 xcodebuild -exportArchive -archivePath build/Alefbet.xcarchive -exportOptionsPlist tools/ExportOptions.plist \
   -exportPath build/export -allowProvisioningUpdates   # signs and uploads with the Xcode account
 ```
+
+App Store screenshots come from `UITests/Screenshots.swift` (run it per simulator with
+`TEST_RUNNER_SCREENSHOT_DIR=<dir> xcodebuild ... -only-testing:AlefbetUITests/Screenshots test`). It needs a
+host named "studio" with tmux sessions named alefbet, build and notes; use a throwaway sshd and
+tmux socket so no real sessions show. `screenshots/appstore/` holds the uploaded sizes (iPhone
+scaled to 1206x2622, iPad 2064x2752).
