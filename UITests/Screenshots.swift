@@ -42,4 +42,30 @@ final class Screenshots: XCTestCase {
         XCTAssert(app.staticTexts["studio"].waitForExistence(timeout: 5))
         shot("3-hosts")
     }
+
+    /// A slow walk through the app for the App Review video (recorded with `simctl io recordVideo`).
+    func testWalkthrough() {
+        sleep(2)
+        app.buttons["key"].firstMatch.tap()
+        sleep(4)
+        app.buttons["Done"].tap()
+        sleep(1)
+        app.staticTexts["studio"].firstMatch.tap()
+        XCTAssert(app.staticTexts["alefbet"].waitForExistence(timeout: 15))
+        sleep(3)
+        app.staticTexts["alefbet"].tap()
+        sleep(3)
+        if app.buttons["Continue"].waitForExistence(timeout: 2) { app.buttons["Continue"].tap() }
+        sleep(1)
+        app.typeText("git log --oneline -4\n")
+        sleep(3)
+        app.typeText("ls\n")
+        sleep(4)
+        app.navigationBars.buttons.firstMatch.tap()
+        sleep(2)
+        app.staticTexts["notes"].tap()
+        sleep(5)
+        app.navigationBars.buttons.firstMatch.tap()
+        sleep(2)
+    }
 }
