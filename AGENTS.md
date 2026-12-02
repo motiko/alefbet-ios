@@ -62,3 +62,8 @@ App Store screenshots come from `UITests/Screenshots.swift` (run it per simulato
 host named "studio" with tmux sessions named alefbet, build and notes; use a throwaway sshd and
 tmux socket so no real sessions show. `screenshots/appstore/` holds the uploaded sizes (iPhone
 scaled to 1206x2622, iPad 2064x2752).
+
+Export compliance: `ITSAppUsesNonExemptEncryption` is false because all crypto goes through Apple's
+CryptoKit (swift-nio-ssh uses swift-crypto's `Crypto`, which re-exports CryptoKit on Apple
+platforms; the binary links CryptoKit and contains no BoringSSL). Adding bundled crypto (swift-crypto's
+`_CryptoExtras`, OpenSSL, libssh2, ...) changes that answer: revisit it in App Store Connect.
