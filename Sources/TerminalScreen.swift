@@ -131,6 +131,9 @@ final class TerminalController: UIViewController, TerminalViewDelegate {
                 if let k = conn.hostKey { Hosts.shared.remember(hostKey: k, for: host.id) }
                 connection = conn
                 terminal = term
+                // The view may have resized while connecting (the keyboard coming up): those
+                // changes had no pty to go to, so send the size it has now.
+                if size != (cols, rows) { term.resize(cols: size.cols, rows: size.rows) }
                 tv.feed(text: "\u{1b}c")  // reset: a reattach redraws the whole screen
                 show(nil)
                 tv.becomeFirstResponder()
