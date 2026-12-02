@@ -42,3 +42,17 @@ Secure Enclave, so `Keys` falls back to a plain P-256 key there.
   Enclave, a changed host key fails loudly instead of being replaced silently. Shell arguments go
   through `Tmux.quote`.
 - User-facing text is plain and tells the user what to do next.
+
+## Releasing (TestFlight / App Store)
+
+The App Store name is "alefbet ssh" ("alefbet" was taken); the home screen name stays alefbet.
+Bump `CURRENT_PROJECT_VERSION` in `project.yml` for every upload (and `MARKETING_VERSION` for a
+new release), then:
+
+```sh
+xcodegen generate
+xcodebuild -project Alefbet.xcodeproj -scheme Alefbet -configuration Release -destination generic/platform=iOS \
+  -derivedDataPath build -archivePath build/Alefbet.xcarchive -allowProvisioningUpdates archive
+xcodebuild -exportArchive -archivePath build/Alefbet.xcarchive -exportOptionsPlist tools/ExportOptions.plist \
+  -exportPath build/export -allowProvisioningUpdates   # signs and uploads with the Xcode account
+```
